@@ -11,7 +11,7 @@ class Proc
   end
 end
 
-RRSpec::Matchers.define :have_prompt_with_autocomplete do |autocomplete_strategy|
+RRRSpec::Matchers.define :have_prompt_with_autocomplete do |autocomplete_strategy|
   match do |game|
     case autocomplete_strategy
       when :cards_in_hand then
@@ -43,7 +43,7 @@ RRSpec::Matchers.define :have_prompt_with_autocomplete do |autocomplete_strategy
   end
 end
 
-RRSpec::Matchers.define :have_prompt do
+RRRSpec::Matchers.define :have_prompt do
   match do |game|
     game.prompt
   end
@@ -57,7 +57,7 @@ RRSpec::Matchers.define :have_prompt do
   end
 end
 
-RRSpec::Matchers.define :have_cards do |cards|
+RRRSpec::Matchers.define :have_cards do |cards|
   match do |pile|
     keys(pile) == keys(cards)
   end
@@ -71,7 +71,7 @@ RRSpec::Matchers.define :have_cards do |cards|
   end
 end
 
-RRSpec::Matchers.define :have_stack do |card, number|
+RRRSpec::Matchers.define :have_stack do |card, number|
   match do |board|
     stack = board.detect {|x| x[0][:key] == card }
     if number
