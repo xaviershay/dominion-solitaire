@@ -1,4 +1,4 @@
-describe 'a reaction card', :shared => true do
+shared_examples 'a reaction card' do
   it 'has a type of :reaction' do
     [*subject[:type]].should include(:reaction)
   end

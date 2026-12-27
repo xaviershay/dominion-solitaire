@@ -1,4 +1,4 @@
-describe 'an action card', :shared => true do
+shared_examples 'an action card' do
   it 'has a type of :action' do
     [*subject[:type]].should include(:action)
   end
