@@ -71,7 +71,7 @@ describe Dominion::Game do
     let(:check_card) { card(:copper) }
 
     describe 'when no prompt' do
-      specify { subject.card_active?(check_card).should be_falseyy }
+      specify { subject.card_active?(check_card).should be_falsey }
     end
 
     describe 'when prompt with autocomplete matching the given card' do
