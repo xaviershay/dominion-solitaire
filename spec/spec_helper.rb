@@ -2,8 +2,7 @@ require "rspec"
 
 $LOAD_PATH.unshift(File.expand_path(File.dirname(__FILE__) + '/../lib'))
 require 'dominion/game'
-require File.expand_path(File.dirname(__FILE__) + '/cards/common/action_spec')
-require File.expand_path(File.dirname(__FILE__) + '/cards/common/attack_spec')
+Dir[File.expand_path('cards/common/*_examples.rb', File.dirname(__FILE__))].sort.each {|f| require f }
 
 class Proc
   def inspect
