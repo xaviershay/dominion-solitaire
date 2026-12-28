@@ -54,7 +54,7 @@ describe Dominion::UI::NCurses::Engine do
     end
 
     def mock_input(chr)
-      mock(subject).wgetch(nil) { chr }
+      expect(subject).to receive(:wgetch).with(nil).and_return(chr)
     end
   end
 end

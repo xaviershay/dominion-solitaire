@@ -1,10 +1,8 @@
-require 'spec'
-require 'rr'
+require "rspec"
 
 $LOAD_PATH.unshift(File.expand_path(File.dirname(__FILE__) + '/../lib'))
 require 'dominion/game'
-require File.expand_path(File.dirname(__FILE__) + '/cards/common/action_spec')
-require File.expand_path(File.dirname(__FILE__) + '/cards/common/attack_spec')
+Dir[File.expand_path('cards/common/*_examples.rb', File.dirname(__FILE__))].sort.each {|f| require f }
 
 class Proc
   def inspect
@@ -12,7 +10,7 @@ class Proc
   end
 end
 
-Spec::Matchers.define :have_prompt_with_autocomplete do |autocomplete_strategy|
+RSpec::Matchers.define :have_prompt_with_autocomplete do |autocomplete_strategy|
   match do |game|
     case autocomplete_strategy
       when :cards_in_hand then
@@ -39,31 +37,31 @@ Spec::Matchers.define :have_prompt_with_autocomplete do |autocomplete_strategy|
     end
   end
 
-  failure_message_for_should do |game|
+  failure_message do |game|
     "expected a prompt with autocomplete strategy :#{autocomplete_strategy}"
   end
 end
 
-Spec::Matchers.define :have_prompt do
+RSpec::Matchers.define :have_prompt do
   match do |game|
     game.prompt
   end
 
-  failure_message_for_should do |game|
+  failure_message do |game|
     "expected a prompt"
   end
 
-  failure_message_for_should_not do |game|
+  failure_message_when_negated do |game|
     "expected no prompt but found: '%s'" % game.prompt[:prompt]
   end
 end
 
-Spec::Matchers.define :have_cards do |cards|
+RSpec::Matchers.define :have_cards do |cards|
   match do |pile|
     keys(pile) == keys(cards)
   end
 
-  failure_message_for_should do |pile|
+  failure_message do |pile|
     "expected #{keys(pile).inspect} to be #{keys(cards).inspect}"
   end
 
@@ -72,7 +70,7 @@ Spec::Matchers.define :have_cards do |cards|
   end
 end
 
-Spec::Matchers.define :have_stack do |card, number|
+RSpec::Matchers.define :have_stack do |card, number|
   match do |board|
     stack = board.detect {|x| x[0][:key] == card }
     if number
@@ -82,11 +80,11 @@ Spec::Matchers.define :have_stack do |card, number|
     end
   end
 
-  failure_message_for_should do |board|
+  failure_message do |board|
     "expected board #{format_board(board)} to have #{number} x #{card}"
   end
 
-  failure_message_for_should_not do |board|
+  failure_message_when_negated do |board|
     "expected board #{format_board(board)} to not have #{card}"
   end
 
@@ -157,9 +155,10 @@ module CardMacros
 end
 
 
-Spec::Runner.configure do |config|
+RSpec.configure do |config|
   config.include CardMacros
-  config.mock_with :rr
+  config.expect_with(:rspec) {|c| c.syntax = [:should, :expect] }
+  config.mock_with(:rspec) {|c| c.syntax = [:should, :expect] }
 end
 
 def describe_card(key, opts = {}, &block)

@@ -1,8 +1,6 @@
-require 'spec/rake/spectask'
-Spec::Rake::SpecTask.new do |t|
-  t.warning = false
-  t.rcov = false
-  t.spec_files = FileList['spec/**/*_spec.rb']
+require 'rspec/core/rake_task'
+RSpec::Core::RakeTask.new(:spec) do |t|
+  t.pattern = 'spec/**/*_spec.rb'
 end
 
 task :default => :spec
